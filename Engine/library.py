@@ -7,7 +7,7 @@ class Library:
         self.documents: list[Document] = []
         self._n_i:dict[str, int] = {} # number of documents where is t:str
         self.idfs:dict[str, float] = {}
-        self.weight:dict[str, list[tuple[Document,float]]] = {}
+        self.weight:dict[str, list[tuple[Document,float]]] = {} # vector weight of each t_i
         if len(rutes) > 0:
             for rute in rutes:
                 self.documents.append(Document(rute))
