@@ -10,7 +10,7 @@ class Document:
         try:
             with open(rute, 'r', encoding='utf-8') as doc:
                 self.content = doc.read()
-                self.words = Utils.count_worlds(Utils.div_in_words(self.content))
+                self.words = Utils.count_words(Utils.div_in_words(self.content))
                 self.name = doc.name[doc.name.rfind("\\") + 1 : doc.name.rfind(".")]
                 self.max_freq = max(self.words.values())
                 self._TF()
@@ -22,4 +22,12 @@ class Document:
             self.tf[k] = self.words[k] / self.max_freq
 
     def __repr__(self):
-        return self.content
+        return self.name
+    
+    def __hash__(self) -> int:
+        return hash((self.name, self.content))
+    
+    def __eq__(self, other: 'Document') -> bool:
+        if not isinstance(other, Document):
+            return NotImplemented
+        return self.name.lower() == other.name.lower() and self.content.lower() == other.content.lower()

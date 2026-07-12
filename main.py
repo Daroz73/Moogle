@@ -1,5 +1,7 @@
 import flet as ft
 from Engine.library import Library
+from Engine.engine import Engine
+from Engine.query import Query
 from pathlib import Path
 
 
@@ -13,6 +15,9 @@ def main(page:ft.Page):
     s = ""
     for doc in lib.documents:
         s += f"{doc.name}\n"
+    
+    q = Query("La Casa de Nora esta en un Gran Valle en el centro de la Nada")
+    eng = Engine(lib, q)
     page.add(ft.Text(s))
 
 ft.app(main)
