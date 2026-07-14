@@ -2,6 +2,7 @@ import flet as ft
 from Engine.library import Library
 from Engine.engine import Engine
 from Engine.query import Query
+from UI.ui_utils import UI_Utils
 from pathlib import Path
 
 
@@ -40,9 +41,7 @@ def main(page:ft.Page):
     
     separator = ft.Container(height=40)
 
-    moogle_text_field = ft.Container(
-        width=620,
-        content=ft.TextField(
+    moogle_text_field = ft.TextField(
             height=58,
             border_radius=30,
             border_color=ft.Colors.GREY_400,
@@ -56,7 +55,11 @@ def main(page:ft.Page):
             ),
             text_style=ft.TextStyle(size=18),
             content_padding=ft.padding.symmetric(horizontal=25, vertical=25),
-        ),
+        )
+
+    moogle_text_field_container = ft.Container(
+        width=620,
+        content=moogle_text_field,
         shadow=ft.BoxShadow(
             spread_radius=1,
             blur_radius=12,
@@ -72,6 +75,7 @@ def main(page:ft.Page):
         color=ft.Colors.WHITE,
         height=50,
         width=100,
+        on_click=lambda e:UI_Utils.show_results(page, lib, Query(moogle_text_field.value))
     )
 
     clear_btn = ft.ElevatedButton(
@@ -80,7 +84,8 @@ def main(page:ft.Page):
         color=ft.Colors.WHITE,
         icon=ft.Icons.CLEAR,
         height=50,
-        width=100,   
+        width=100,
+        on_click=lambda e:UI_Utils.clear_results(page)   
     )
 
     btn_container = ft.Container(
@@ -101,7 +106,7 @@ def main(page:ft.Page):
             controls=[
                 moogle_text,
                 separator,
-                moogle_text_field,
+                moogle_text_field_container,
                 separator_1,
                 btn_container
             ],

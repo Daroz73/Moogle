@@ -10,7 +10,6 @@ class Engine:
         self.query = query
         self.query_vector:dict[str, float] = {}
         self._create_query_weight_vector()
-        print(self.find_result())
 
     def _create_query_weight_vector(self) -> None:
         for q in self.query.terms.keys():
