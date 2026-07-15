@@ -1,4 +1,6 @@
 from Engine.utils import Utils
+from pathlib import Path
+
 
 class Document:
     def __init__(self, rute:str) -> None:
@@ -7,15 +9,17 @@ class Document:
         self.name:str = ""
         self.tf:dict[str, float] = {}
         self.max_freq:int = 0
+        self.loaded:bool = False
         try:
             with open(rute, 'r', encoding='utf-8') as doc:
                 self.content = doc.read()
                 self.words = Utils.count_words(Utils.div_in_words(self.content))
-                self.name = doc.name[doc.name.rfind("\\") + 1 : doc.name.rfind(".")]
+                self.name = Path(rute).stem
                 self.max_freq = max(self.words.values())
                 self._TF()
-        except:
-            print("No se pudo cargar el archivo")
+                self.loaded = True
+        except Exception as e:
+            print(f"No se pudo cargar el archivo {rute} : {e}")
     
     def _TF(self) -> None:
         for k in self.words:

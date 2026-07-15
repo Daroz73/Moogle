@@ -19,7 +19,7 @@ class Engine:
                 self.query_vector[q] = 0
 
     def _scalar_prod(self, v_d:dict[str, float], q_v:dict[str, float]) -> float:
-        if v_d == None or q_v == None:
+        if v_d is None or q_v is None:
             return 0
         result:float = 0
         for t_q in q_v.keys():
@@ -30,7 +30,9 @@ class Engine:
     def _sim(self, v_d:dict[str, float], q_v:dict[str, float]) -> float:
         result:float = 0
         try:
-            result = self._scalar_prod(v_d, q_v) / self._scalar_prod(v_d, v_d)**1/2 * self._scalar_prod(q_v, q_v)**1/2
+            norm_d = self._scalar_prod(v_d, v_d) ** 0.5
+            norm_q = self._scalar_prod(q_v, q_v) ** 0.5
+            result = self._scalar_prod(v_d, q_v) / (norm_d * norm_q)
         except:
             print("No se puede realizar el calculo de similitud")
         return result

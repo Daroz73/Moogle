@@ -69,17 +69,9 @@ class UI_Utils:
             return None
         try:
             index:int = txt.lower().index(w.lower())
-            context:str = ""
-
-            if 50 <= index < len(txt) - 50:
-                context = txt[index - 50: index + 50]
-            elif index - 50 < 0 and index + 50 > len(txt):
-                context = txt
-            elif index - 50 < 0 and index + 50 < len(txt):
-                context = txt[:index + 50]            
-            elif 0 <= index - 50 and index + 50 > len(txt):
-                context = txt[index - 50:]
-            
+            start = max(0, index - 50)
+            end = min(len(txt), index + 50)            
+            context:str = txt[start:end]
             return '...' + context + '...' if context else None
         except ValueError as v:
             print(f"Error in _get_context: {v}")

@@ -6,7 +6,7 @@ from UI.ui_utils import UI_Utils
 from pathlib import Path
 
 
-FOLDER = Path('F:/cibernetica/1er_Año_Repitencia/Programacion/Conferencias/Conf_Python/Proyectos_Extra_Agno/Moogle/Content')
+FOLDER = Path(__file__).parent / "Content"
 
 def main(page:ft.Page):
     page.title = 'Moogle'
